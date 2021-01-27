@@ -17,8 +17,6 @@ Build-Depends:
  libusbhid-dev [kfreebsd-any],
  libx11-dev,
  libxext-dev,
- libxt-dev,
- libxv-dev,
  nasm [any-i386],
  x11proto-core-dev,
 Vcs-Git: https://salsa.debian.org/sdl-team/libsdl1.2.git
