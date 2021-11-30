@@ -1,3 +1,19 @@
+libsdl1.2 (1.2.15+dfsg2-7) UNRELEASED; urgency=medium
+
+  * Add a .symbols file.
+    This will be useful when comparing the ABI of this legacy library
+    with the ABI of its SDL2-based replacement, sdl12-compat.
+  * Generate dependencies without error-prone hard-coding.
+    We have had SDL 1.2.15 since at least Debian 9, so there is no benefit
+    in generating dependencies older than that. Not hard-coding SHLIBVER
+    avoids mistakes if a new symbol is added.
+  * Finish migration from -dbg to -dbgsym packages.
+    We no longer need this migration path, since the required version is
+    in stable (and oldstable and oldoldstable) and we don't support
+    skipping a release during upgrades.
+
+ -- Simon McVittie <smcv@debian.org>  Tue, 30 Nov 2021 15:21:36 +0000
+
 libsdl1.2 (1.2.15+dfsg2-6) unstable; urgency=medium
 
   * Team upload.
