@@ -1,0 +1,3 @@
+# intentionally empty library, for link-time compatibility with a
+# non-empty library used on Windows
+libsdl1.2-dev: no-code-sections [usr/lib/*/libSDLmain.a]
