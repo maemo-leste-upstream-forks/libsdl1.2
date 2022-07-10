@@ -18,3 +18,4 @@ CVE-2019-7577-1_2.patch
 CVE-2019-13616.patch
 properly_handle_focus_events.patch
 build-Use-PKG_PROG_PKG_CONFIG-to-check-for-pkg-config.patch
+Always-create-a-full-256-entry-map-in-case-color-values-a.patch
