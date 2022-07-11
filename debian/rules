@@ -71,6 +71,3 @@ override_dh_missing:
 
 override_dh_installdocs:
 	dh_installdocs -Xdocs/man3/SDL
-
-override_dh_makeshlibs:
-	dh_makeshlibs -V

@@ -8,7 +8,7 @@ Uploaders:
 Standards-Version: 4.2.1
 Rules-Requires-Root: no
 Build-Depends:
- debhelper (>= 11~),
+ debhelper-compat (= 13),
  libasound2-dev [linux-any],
  libcaca-dev,
  libgl-dev,
