@@ -11,7 +11,7 @@ Build-Depends:
  debhelper (>= 11~),
  libasound2-dev [linux-any],
  libcaca-dev,
- libgl1-mesa-dev,
+ libgl-dev,
  libglu1-mesa-dev,
  libpulse-dev,
  libusbhid-dev [kfreebsd-any],
