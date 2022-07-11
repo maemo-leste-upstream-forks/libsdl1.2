@@ -1,4 +1,6 @@
-libsdl1.2 (1.2.15+dfsg2-7) UNRELEASED; urgency=medium
+libsdl1.2 (1.2.15+dfsg2-7) unstable; urgency=medium
+
+  * Team upload
 
   [ Simon McVittie ]
   * Add a .symbols file.
@@ -27,7 +29,7 @@ libsdl1.2 (1.2.15+dfsg2-7) UNRELEASED; urgency=medium
   [ Helmut Grohne ]
   * Drop unused Build-Depends: libxt-dev and libxv-dev (Closes: #981204)
 
- -- Simon McVittie <smcv@debian.org>  Mon, 11 Jul 2022 10:06:41 +0100
+ -- Simon McVittie <smcv@debian.org>  Mon, 11 Jul 2022 10:09:56 +0100
 
 libsdl1.2 (1.2.15+dfsg2-6) unstable; urgency=medium
 
