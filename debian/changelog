@@ -1,5 +1,6 @@
 libsdl1.2 (1.2.15+dfsg2-7) UNRELEASED; urgency=medium
 
+  [ Simon McVittie ]
   * Add a .symbols file.
     This will be useful when comparing the ABI of this legacy library
     with the ABI of its SDL2-based replacement, sdl12-compat.
@@ -11,8 +12,22 @@ libsdl1.2 (1.2.15+dfsg2-7) UNRELEASED; urgency=medium
     We no longer need this migration path, since the required version is
     in stable (and oldstable and oldoldstable) and we don't support
     skipping a release during upgrades.
+  * Add a Lintian override for libSDLmain.a being intentionally empty
+  * Add patch to make pkg-config check cross-compilation-friendly
+  * Add patch to ensure 8-bit paletted images don't overflow the palette
+    (Closes: #1014577, CVE-2021-33657)
+  * Normalize order of lists of installed files (wrap-and-sort -abst)
+  * Normalize dependency and maintainer lists (wrap-and-sort -ast)
+  * d/control: Normalize order of binary packages (wrap-and-sort -abst)
+  * Build-depend on libgl-dev instead of transitional libgl1-mesa-dev
+  * Use recommended debhelper compat level 13
+    - No need for explicit dh_makeshlibs -V, it is now the default
+  * d/rules: Explicitly delete unwanted .la files instead of ignoring them
 
- -- Simon McVittie <smcv@debian.org>  Tue, 30 Nov 2021 15:21:36 +0000
+  [ Helmut Grohne ]
+  * Drop unused Build-Depends: libxt-dev and libxv-dev (Closes: #981204)
+
+ -- Simon McVittie <smcv@debian.org>  Mon, 11 Jul 2022 10:06:41 +0100
 
 libsdl1.2 (1.2.15+dfsg2-6) unstable; urgency=medium
 
