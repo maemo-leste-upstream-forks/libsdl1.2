@@ -1,3 +1,24 @@
+libsdl1.2 (1.2.15+dfsg2-8) UNRELEASED; urgency=medium
+
+  * d/p/SDL_x11yuv.c-fix-possible-use-after-free.patch:
+    Add patch from upstream to fix a use-after-free (CVE-2022-34568)
+    (Closes: #1016352)
+  * d/p/SDL_bmp.c-reject-bmp-files-with-zero-bpp.patch:
+    Add patch from upstream to reject .bmp files claiming to be 0 bits
+    per pixel.
+    This does not have a CVE ID, but seems like the sort of thing that
+    could cause denial of service via a crash or infinite loop.
+  * d/patches: Improve patch metadata by syncing with upstream commits.
+    In particular, various patches for audio- and image-related buffer
+    overflows are now correctly attributed to Petr Písař of Red Hat.
+    Some were split into commits differently upstream, so the patch filenames
+    do not correspond 1:1.
+    No functional changes, other than some ppc64le-specific code now being
+    correctly #ifdef'd out on other architectures.
+  * d/patches: Sort patch series with non-upstream patches last
+
+ -- Simon McVittie <smcv@debian.org>  Mon, 01 Aug 2022 11:47:22 +0100
+
 libsdl1.2 (1.2.15+dfsg2-7) unstable; urgency=medium
 
   * Team upload
