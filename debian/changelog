@@ -1,5 +1,6 @@
-libsdl1.2 (1.2.15+dfsg2-8) UNRELEASED; urgency=medium
+libsdl1.2 (1.2.15+dfsg2-8) unstable; urgency=medium
 
+  * Team upload
   * d/p/SDL_x11yuv.c-fix-possible-use-after-free.patch:
     Add patch from upstream to fix a use-after-free (CVE-2022-34568)
     (Closes: #1016352)
@@ -17,7 +18,7 @@ libsdl1.2 (1.2.15+dfsg2-8) UNRELEASED; urgency=medium
     correctly #ifdef'd out on other architectures.
   * d/patches: Sort patch series with non-upstream patches last
 
- -- Simon McVittie <smcv@debian.org>  Mon, 01 Aug 2022 11:47:22 +0100
+ -- Simon McVittie <smcv@debian.org>  Mon, 01 Aug 2022 11:51:13 +0100
 
 libsdl1.2 (1.2.15+dfsg2-7) unstable; urgency=medium
 
