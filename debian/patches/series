@@ -16,6 +16,7 @@ CVE-2019-7575-Fix-a-buffer-overwrite-in-MS_ADPCM_decode.patch
 CVE-2019-7635-Reject-BMP-images-with-pixel-colors-out-the.patch
 CVE-2019-13616.patch
 CVE-2019-7637-2.patch
+SDL_bmp.c-reject-bmp-files-with-zero-bpp.patch
 properly_handle_focus_events.patch
 Always-create-a-full-256-entry-map-in-case-color-values-a.patch
 SDL_x11yuv.c-fix-possible-use-after-free.patch
