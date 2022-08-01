@@ -1,13 +1,23 @@
-Description: Avoid maybe non-DFSG file
- Avoid use of source file with vague licensing terms regarding
- modification
+From: Debian SDL packages maintainers
+ <pkg-sdl-maintainers@lists.alioth.debian.org>
+Date: Sun, 10 Jul 2022 11:19:26 +0100
+Subject: Avoid maybe non-DFSG file
+
+Avoid use of source file with vague licensing terms regarding
+modification
+
 Origin: https://git.parabola.nu/abslibre.git/log/libre/sdl/libre.patch
 Last-Update: 2017-07-17
 Bug-Debian: http://bugs.debian.org/834204
 Bug-Parabola: https://labs.parabola.nu/issues/59
 Bug-PureOS: https://tracker.pureos.net/T95
 ---
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+ src/video/fbcon/SDL_fbriva.c  | 38 --------------------------------------
+ src/video/fbcon/SDL_fbvideo.c |  8 --------
+ 2 files changed, 46 deletions(-)
+
+diff --git a/src/video/fbcon/SDL_fbriva.c b/src/video/fbcon/SDL_fbriva.c
+index eb4b71f..5946975 100644
 --- a/src/video/fbcon/SDL_fbriva.c
 +++ b/src/video/fbcon/SDL_fbriva.c
 @@ -24,12 +24,10 @@
@@ -23,7 +33,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  
  /* Wait for vertical retrace */
  static void WaitVBL(_THIS)
-@@ -41,20 +39,6 @@
+@@ -41,20 +39,6 @@ static void WaitVBL(_THIS)
  	while ( !(*port & 0x08) )
  		;
  }
@@ -44,7 +54,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  
  #if 0 /* Not yet implemented? */
  /* Sets video mem colorkey and accelerated blit function */
-@@ -74,7 +58,6 @@
+@@ -74,7 +58,6 @@ static int FillHWRect(_THIS, SDL_Surface *dst, SDL_Rect *rect, Uint32 color)
  {
  	int dstX, dstY;
  	int dstW, dstH;
@@ -52,7 +62,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  
  	/* Don't blit to the display surface when switched away */
  	if ( switched_away ) {
-@@ -93,13 +76,6 @@
+@@ -93,13 +76,6 @@ static int FillHWRect(_THIS, SDL_Surface *dst, SDL_Rect *rect, Uint32 color)
  	dstX += rect->x;
  	dstY += rect->y;
  
@@ -66,7 +76,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  	FB_AddBusySurface(dst);
  
  	if ( dst == this->screen ) {
-@@ -115,7 +91,6 @@
+@@ -115,7 +91,6 @@ static int HWAccelBlit(SDL_Surface *src, SDL_Rect *srcrect,
  	int srcX, srcY;
  	int dstX, dstY;
  	int dstW, dstH;
@@ -74,7 +84,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  
  	/* FIXME: For now, only blit to display surface */
  	if ( dst->pitch != SDL_VideoSurface->pitch ) {
-@@ -142,11 +117,6 @@
+@@ -142,11 +117,6 @@ static int HWAccelBlit(SDL_Surface *src, SDL_Rect *srcrect,
  	dstX += dstrect->x;
  	dstY += dstrect->y;
  
@@ -86,7 +96,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  	FB_AddBusySurface(src);
  	FB_AddBusySurface(dst);
  
-@@ -185,23 +155,15 @@
+@@ -185,23 +155,15 @@ static int CheckHWBlit(_THIS, SDL_Surface *src, SDL_Surface *dst)
  
  void FB_RivaAccel(_THIS, __u32 card)
  {
@@ -110,6 +120,8 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  
  	/* The Riva has an accelerated color fill */
  	this->info.blit_fill = 1;
+diff --git a/src/video/fbcon/SDL_fbvideo.c b/src/video/fbcon/SDL_fbvideo.c
+index 5e58809..dee999c 100644
 --- a/src/video/fbcon/SDL_fbvideo.c
 +++ b/src/video/fbcon/SDL_fbvideo.c
 @@ -46,7 +46,6 @@
@@ -120,7 +132,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  
  /*#define FBCON_DEBUG*/
  
-@@ -769,13 +768,6 @@
+@@ -769,13 +768,6 @@ static int FB_VideoInit(_THIS, SDL_PixelFormat *vformat)
  #endif
  			FB_3DfxAccel(this, finfo.accel);
  			break;

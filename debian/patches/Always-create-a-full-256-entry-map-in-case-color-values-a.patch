@@ -12,7 +12,7 @@ Origin: upstream, 2.0.20, commit:8c91cf7dba5193f5ce12d06db1336515851c9ee9
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/video/SDL_pixels.c b/src/video/SDL_pixels.c
-index 4bb0012..c2a5a5f 100644
+index 17f1a71..38de650 100644
 --- a/src/video/SDL_pixels.c
 +++ b/src/video/SDL_pixels.c
 @@ -477,7 +477,7 @@ static Uint8 *Map1to1(SDL_Palette *src, SDL_Palette *dst, int *identical)

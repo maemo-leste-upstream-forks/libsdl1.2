@@ -1,9 +1,35 @@
---- SDL-1.2.15/src/video/SDL_blit_N.c.ori	2017-09-04 05:56:17.759347525 -0400
-+++ SDL-1.2.15/src/video/SDL_blit_N.c	2017-09-06 05:36:20.570789610 -0400
-@@ -146,6 +146,32 @@ static vector unsigned char calc_swizzle
+From: Menanteau Guy <menantea@linux.vnet.ibm.com>
+Date: Fri, 6 Sep 2019 08:50:40 -0700
+Subject: SDL_blit_N.c: Correct vec_perm() application on little-endian 64-bit
+ PowerPC
+
+The LE transformation for vec_perm has an implicit assumption that the
+permutation is being used to reorder vector elements (in this case 4-byte
+integer word elements), not to reorder bytes within those elements.  Although
+this is legal behavior, it is not anticipated by the transformation performed
+by the compilers.
+
+This causes pygame-1.9.1 test failure on PPC64LE because blitted pixmaps are
+corrupted there due to how SDL uses vec_perm().
+
+From RedHat / Fedora: https://bugzilla.redhat.com/show_bug.cgi?id=1392465
+Original patch was provided by: Menanteau Guy <menantea@linux.vnet.ibm.com>
+
+Bug-Fedora: https://bugzilla.redhat.com/show_bug.cgi?id=1392465
+Applied-upstream: commit:https://github.com/libsdl-org/SDL-1.2/commit/77a223741a276580cf80ad2165d728a3fd4451fb
+---
+ src/video/SDL_blit_N.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/src/video/SDL_blit_N.c b/src/video/SDL_blit_N.c
+index 858cee5..280ccef 100644
+--- a/src/video/SDL_blit_N.c
++++ b/src/video/SDL_blit_N.c
+@@ -146,6 +146,34 @@ static vector unsigned char calc_swizzle32(const SDL_PixelFormat *srcfmt,
      return(vswiz);
  }
  
++#if defined(__powerpc__) && (SDL_BYTEORDER == SDL_LIL_ENDIAN)
 +/* reorder bytes for PowerPC little endian */
 +static vector unsigned char reorder_ppc64le_vec(vector unsigned char vpermute)
 +{
@@ -29,46 +55,41 @@
 +    vswiz_ppc64le = vec_perm(vpermute, vpermute, ppc64le_reorder);
 +    return(vswiz_ppc64le);
 +}
++#endif
 +
  static void Blit_RGB888_RGB565(SDL_BlitInfo *info);
  static void Blit_RGB888_RGB565Altivec(SDL_BlitInfo *info) {
      int height = info->d_height;
-@@ -631,6 +657,12 @@ static void Blit32to32KeyAltivec(SDL_Bli
+@@ -630,6 +658,10 @@ static void Blit32to32KeyAltivec(SDL_BlitInfo *info)
+                 /* vsel is set for items that match the key */
                  vsel = (vector unsigned char)vec_and(vs, vrgbmask);
                  vsel = (vector unsigned char)vec_cmpeq(vs, vckey);
-                 /* permute the src vec to the dest format */
-+
 +#if defined(__powerpc__) && (SDL_BYTEORDER == SDL_LIL_ENDIAN)
-+            /* reorder bytes for PowerPC little endian */
-+            vpermute = reorder_ppc64le_vec(vpermute);
++                /* reorder bytes for PowerPC little endian */
++                vpermute = reorder_ppc64le_vec(vpermute);
 +#endif
-+
+                 /* permute the src vec to the dest format */
                  vs = vec_perm(vs, valpha, vpermute);
                  /* load the destination vec */
-                 vd = vec_ld(0, dstp);
-@@ -704,6 +736,12 @@ static void ConvertAltivec32to32_noprefe
+@@ -704,6 +736,10 @@ static void ConvertAltivec32to32_noprefetch(SDL_BlitInfo *info)
              src += 4;
              width -= 4;
              vbits = vec_perm(vbits, voverflow, valigner);  /* src is ready. */
-+
 +#if defined(__powerpc__) && (SDL_BYTEORDER == SDL_LIL_ENDIAN)
 +            /* reorder bytes for PowerPC little endian */
 +            vpermute = reorder_ppc64le_vec(vpermute);
 +#endif
-+
              vbits = vec_perm(vbits, vzero, vpermute);  /* swizzle it. */
              vec_st(vbits, 0, dst);  /* store it back out. */
              dst += 4;
-@@ -786,6 +824,12 @@ static void ConvertAltivec32to32_prefetc
+@@ -786,6 +822,10 @@ static void ConvertAltivec32to32_prefetch(SDL_BlitInfo *info)
              src += 4;
              width -= 4;
              vbits = vec_perm(vbits, voverflow, valigner);  /* src is ready. */
-+
-+#if defined(__powerpc__) && (SDL_BYTEORDER == SDL_LIL_ENDIAN) 
++#if defined(__powerpc__) && (SDL_BYTEORDER == SDL_LIL_ENDIAN)
 +            /* reorder bytes for PowerPC little endian */
 +            vpermute = reorder_ppc64le_vec(vpermute);
 +#endif
-+
              vbits = vec_perm(vbits, vzero, vpermute);  /* swizzle it. */
              vec_st(vbits, 0, dst);  /* store it back out. */
              dst += 4;
