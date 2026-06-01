@@ -194,8 +194,6 @@ libSDL-1.2.so.0 libsdl1.2debian #MINVER#
  SDL_mutexP@Base 1.2.15
  SDL_mutexV@Base 1.2.15
  (arch=!any-i386)SDL_revcpy@Base 1.2.15
- SDL_strlcat@Base 1.2.15
- SDL_strlcpy@Base 1.2.15
  SDL_strlwr@Base 1.2.15
  SDL_strrev@Base 1.2.15
  SDL_strupr@Base 1.2.15
